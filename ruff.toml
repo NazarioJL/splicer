@@ -1,0 +1,56 @@
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    "*.egg-info",
+]
+
+line-length = 88
+
+[lint]
+# Enable additional rule sets
+select = [
+    "E",        # pycodestyle errors
+    "W",        # pycodestyle warnings
+    "F",        # Pyflakes
+    "I",        # isort
+    "N",        # pep8-naming
+    "UP",       # pyupgrade
+    "B",        # flake8-bugbear
+    "C4",       # flake8-comprehensions
+    "PIE",      # flake8-pie
+    "SIM",      # flake8-simplify
+    "TID252",
+]
+
+# Ignore specific rules
+ignore = [
+    "E501",  # Line too long (handled by formatter)
+    "N806",  # Variable in function should be lowercase (for GUI variables)
+    "B008",  # Do not perform function call in argument defaults (common in typer)
+]
+
+[lint.flake8-tidy-imports]
+# Disallow all relative imports.
+ban-relative-imports = "all"
+
+[lint.isort]
+force-single-line = true
+known-first-party = ["splicer"]
+lines-between-types = 1
+
+[lint.per-file-ignores]
+# Allow unused imports in __init__.py files
+"__init__.py" = ["F401"]
+# Allow print statements in example and verification scripts
+"example.py" = ["T201"]
+"verify_installation.py" = ["T201"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
